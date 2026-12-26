@@ -6,6 +6,8 @@ Independent work inspired by a problem I owned on LG's webOS Smart TV platform. 
 
 **Live demo:** [deokhwajeong.github.io/demos/viewing-analytics](https://deokhwajeong.github.io/demos/viewing-analytics/) (every number on the page is produced by this tool)
 
+**Tableau Public:** [four decision dashboards](https://public.tableau.com/app/profile/deokhwa.jeong/viz/TVViewingInsights/1Cleanthelogs) built from the CSV export below: clean the logs, time slots, curation, send-to-phone, each with its decision and where it can be wrong.
+
 ## What it does
 
 1. **Generates** seeded viewing logs: sessions with start time, minutes, show, live flag, entry shelf, detail view, and send-to-phone events. It plants the patterns to find and the noise to survive.
@@ -36,7 +38,7 @@ Python 3.10+, standard library only. 52 tests.
 python -m tv_viewing_insights --out out --tableau tableau_data
 ```
 
-Writes `daily_reach.csv`, `slots.csv` (weekday x hour reach and attention, with a weekday sort order), `shows.csv` (reach, minutes, quadrant, confidence), `funnel.csv` (each step's share of impressions), and `sessions.csv`: one row per session with the gate's verdict and the viewer type. No file carries a device column, so a public dashboard keeps the same privacy rule as the tool.
+Writes `daily_reach.csv`, `gate.csv` (what each gate rule removed), `kpis.csv` (headline numbers), `slots.csv` (weekday x hour reach and attention, with a weekday sort order), `shows.csv` (reach, minutes, quadrant, confidence), `funnel.csv` (each step's share of impressions), and `sessions.csv`: one row per session with the gate's verdict and the viewer type. No file carries a device column, so a public dashboard keeps the same privacy rule as the tool.
 
 ## Key decisions
 

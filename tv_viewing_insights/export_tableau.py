@@ -21,6 +21,7 @@ from .metrics import heavy_viewers
 from .quality import GateRules, run_gate
 
 GATE_LABEL = {"tv_left_on": "Removed: TV left on", "test_unit": "Removed: test unit"}
+RULE_NAME = {"tv_left_on": "TV left on", "test_unit": "Test unit"}
 
 
 def _write(path: Path, header: list[str], rows: list[list]) -> int:
@@ -68,6 +69,32 @@ def export_aggregates(result: dict, out_dir: Path) -> dict[str, int]:
         out_dir / "funnel.csv",
         ["Shelf", "Step Order", "Step", "Count", "Share of Impressions", "Rate vs Previous Step (%)"],
         rows,
+    )
+    q = result["quality"]
+    counts["gate.csv"] = _write(
+        out_dir / "gate.csv",
+        ["Rule", "Devices Removed", "Sessions Removed", "Share of Sessions (%)", "Share of Minutes (%)"],
+        [
+            [
+                RULE_NAME[rule],
+                v["devices"],
+                v["sessions"],
+                round(v["sessions"] / q["sessions_in"] * 100, 1),
+                round(v["minutes_share"] * 100, 1),
+            ]
+            for rule, v in q["by_rule"].items()
+        ],
+    )
+    h = result["heavy"]
+    kpis = [
+        ["Devices analyzed", f"{q['devices_in']:,}"],
+        ["Removed by the quality gate", f"{q['devices_out']} devices"],
+        ["Sessions those devices logged", f"{q['sessions_out'] / q['sessions_in']:.0%}"],
+        ["Avg minutes per session, raw to clean", f"{q['avg_minutes_raw']} to {q['avg_minutes_clean']}"],
+        ["Heavy viewers: share of devices / of time", f"{h['device_share']:.0%} / {h['minutes_share']:.0%}"],
+    ]
+    counts["kpis.csv"] = _write(
+        out_dir / "kpis.csv", ["Order", "Metric", "Value"], [[i + 1, m, v] for i, (m, v) in enumerate(kpis)]
     )
     return counts
 
