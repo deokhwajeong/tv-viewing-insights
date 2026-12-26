@@ -16,7 +16,7 @@ Independent work inspired by a problem I owned on LG's webOS Smart TV platform. 
    - heavy viewers, defined by return visits across days
    - the funnel from shelf impression to entry, detail view, and a link sent to the viewer's phone
 4. **Recommends** time-slot programming, curation changes, a heavy-viewer program, and a send-to-phone fix, each with evidence and confidence.
-5. **Exports** `dashboard.json` (aggregates only) and `report.md`.
+5. **Exports** `dashboard.json` (aggregates only) and `report.md`, and on request Tableau-ready CSV files.
 
 ## Quickstart
 
@@ -28,7 +28,15 @@ python -m tv_viewing_insights --out out
 pip install pytest ruff && pytest -q
 ```
 
-Python 3.10+, standard library only. 47 tests.
+Python 3.10+, standard library only. 52 tests.
+
+## Tableau export
+
+```bash
+python -m tv_viewing_insights --out out --tableau tableau_data
+```
+
+Writes `daily_reach.csv`, `slots.csv` (weekday x hour reach and attention, with a weekday sort order), `shows.csv` (reach, minutes, quadrant, confidence), `funnel.csv` (each step's share of impressions), and `sessions.csv`: one row per session with the gate's verdict and the viewer type. No file carries a device column, so a public dashboard keeps the same privacy rule as the tool.
 
 ## Key decisions
 
@@ -57,6 +65,7 @@ tv_viewing_insights/
   metrics.py    reach and attention grids, show quadrants, heavy viewers, funnel
   recommend.py  findings to recommendations with evidence and confidence
   pipeline.py   end-to-end run and exports
-tests/          47 tests
+  export_tableau.py  Tableau-ready CSV files (aggregates, plus sessions with no device column)
+tests/          52 tests
 docs/           decision log
 ```

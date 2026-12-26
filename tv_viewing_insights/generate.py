@@ -24,7 +24,7 @@ SHOWS: dict[str, tuple[float, float]] = {
     "Cozy Home": (7.4, 8.9),
     "Studio Sessions": (6.9, 5.0),
     "Morning Check-in": (6.1, 9.6),
-    "Chef's Table": (5.6, 7.8),
+    "Slow Cooking Hour": (5.6, 7.8),
     "Weekend Matinee": (5.2, 4.4),
     "Home Fix Hour": (4.7, 10.4),
     "Garden Weekend": (3.9, 6.2),
