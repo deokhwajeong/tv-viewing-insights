@@ -59,9 +59,15 @@ def export_aggregates(result: dict, out_dir: Path) -> dict[str, int]:
     for f in result["funnel"]:
         first = f["steps"][0]["count"] or 1
         for i, st in enumerate(f["steps"]):
-            rows.append([f["shelf"], i + 1, st["step"].replace("_", " "), st["count"], round(st["count"] / first, 5)])
+            prev = f["steps"][i - 1]["count"] if i else st["count"]
+            rate = round(st["count"] / prev * 100, 1) if prev else None
+            rows.append(
+                [f["shelf"], i + 1, st["step"].replace("_", " "), st["count"], round(st["count"] / first, 5), rate]
+            )
     counts["funnel.csv"] = _write(
-        out_dir / "funnel.csv", ["Shelf", "Step Order", "Step", "Count", "Share of Impressions"], rows
+        out_dir / "funnel.csv",
+        ["Shelf", "Step Order", "Step", "Count", "Share of Impressions", "Rate vs Previous Step (%)"],
+        rows,
     )
     return counts
 

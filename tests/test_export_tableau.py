@@ -27,6 +27,7 @@ def test_funnel_share_starts_at_one(result, tmp_path):
     export_aggregates(result, tmp_path)
     firsts = [r for r in read(tmp_path / "funnel.csv") if r["Step Order"] == "1"]
     assert all(float(r["Share of Impressions"]) == 1.0 for r in firsts)
+    assert all(float(r["Rate vs Previous Step (%)"]) == 100.0 for r in firsts)
 
 
 def test_session_export_has_no_device_column(data, tmp_path):
