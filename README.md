@@ -30,7 +30,7 @@ python -m tv_viewing_insights --out out
 pip install pytest ruff && pytest -q
 ```
 
-Python 3.10+, standard library only. 52 tests.
+Python 3.10+, standard library only. 53 tests.
 
 ## Tableau export
 
@@ -68,6 +68,6 @@ tv_viewing_insights/
   recommend.py  findings to recommendations with evidence and confidence
   pipeline.py   end-to-end run and exports
   export_tableau.py  Tableau-ready CSV files (aggregates, plus sessions with no device column)
-tests/          52 tests
+tests/          53 tests
 docs/           decision log
 ```
