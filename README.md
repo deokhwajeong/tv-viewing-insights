@@ -1,4 +1,4 @@
-# TV App Viewing Insights
+# TV App Viewing Analytics
 
 Programming and curation calls for Smart TV apps often lean on dashboards that blend reach and attention into one "engagement" number, on logs that still contain TVs left on and test units. This tool keeps reach and attention apart, runs every metric behind a quality gate, and turns the results into recommendations a person can accept or reject, each with its evidence and a confidence label.
 
